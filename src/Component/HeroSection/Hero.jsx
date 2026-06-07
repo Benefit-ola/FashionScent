@@ -1,16 +1,18 @@
+import { Link } from "react-router-dom";
 import hero from "../../assets/hero.svg";
 import star from "../../assets/bstar.svg";
 
 const Hero = () => {
   return (
-    <section className="bg-[#F2F0F1] min-h-screen px-6 lg:px-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
+    <section className="bg-[#F2F0F1] min-h-screen px-6 lg:px-16 overflow-hidden flex items-center">
+      <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-10 py-12 lg:py-0">
 
         {/* Left Content */}
-        <div className="flex-1 py-12 lg:py-0 space-y-6 relative">
+        <div className="flex-1 space-y-6 relative">
           <img
             src={star}
             alt=""
+            aria-hidden="true"
             className="hidden md:block absolute top-0 right-10 w-12"
           />
 
@@ -24,31 +26,27 @@ const Hero = () => {
             style.
           </p>
 
-          <button className="bg-black text-white px-10 py-4 rounded-full hover:bg-gray-800 transition">
+          {/* Shop Now — navigates to /new-arrivals */}
+          <Link
+            to="/new-arrivals"
+            className="inline-block bg-black text-white px-10 py-4 rounded-full hover:bg-gray-800 transition"
+          >
             Shop Now
-          </button>
+          </Link>
 
           {/* Stats */}
-          <div className="flex flex-wrap gap-8 pt-6">
-            <div>
+          <div className="flex flex-wrap gap-0 pt-6 divide-x divide-gray-300">
+            <div className="pr-8">
               <h2 className="font-bold text-3xl">200+</h2>
-              <p className="text-gray-500 text-sm">
-                International Brands
-              </p>
+              <p className="text-gray-500 text-sm">International Brands</p>
             </div>
-
-            <div>
+            <div className="px-8">
               <h2 className="font-bold text-3xl">2,000+</h2>
-              <p className="text-gray-500 text-sm">
-                High-Quality Products
-              </p>
+              <p className="text-gray-500 text-sm">High-Quality Products</p>
             </div>
-
-            <div>
+            <div className="pl-8">
               <h2 className="font-bold text-3xl">30,000+</h2>
-              <p className="text-gray-500 text-sm">
-                Happy Customers
-              </p>
+              <p className="text-gray-500 text-sm">Happy Customers</p>
             </div>
           </div>
         </div>
@@ -58,9 +56,9 @@ const Hero = () => {
           <img
             src={star}
             alt=""
+            aria-hidden="true"
             className="absolute top-10 right-10 w-20"
           />
-
           <img
             src={hero}
             alt="Fashion Models"
